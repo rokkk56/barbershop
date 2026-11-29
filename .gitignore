@@ -1,0 +1,16 @@
+# Okoljske nastavitve in gesla
+.env
+
+# React in Node.js
+node_modules/
+
+# PHP
+vendor/
+
+# IDE
+.idea/
+.vscode/
+
+# Sistemske datoteke
+.DS_Store
+Thumbs.db
