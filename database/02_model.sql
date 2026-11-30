@@ -73,11 +73,13 @@ INSERT INTO uporabnik  VALUES
    (DEFAULT, 'Nina', 'Kovačič', 'nina.kovacic@gmail.com', 'geslo123', '040000011', 'stranka'),
     (DEFAULT, 'Maja', 'Zupančič', 'maja.zupancic@outlook.com', 'feri2026', '040000012', 'stranka'),
    (DEFAULT, 'Luka', 'Petek', 'luka.petek@gmail.com', 'LukaPetek#1', '040000013', 'stranka'),
-   (DEFAULT, 'Anže', 'Turk', 'anze.turk@gmail.com', 'Brada4!Anze', '040000014', 'administrator');
+   (DEFAULT, 'Anže', 'Turk', 'anze.turk@gmail.com', 'Brada4!Anze', '040000014', 'administrator'),
+    (DEFAULT,'Marko', 'Novak', 'marko@gmail.com', 'geslo123', '041123456', 'barber');
 
 INSERT INTO barber VALUES
     (DEFAULT, 'Specializiran za klasične moške frizure.', 1),
-    (DEFAULT, 'Izkušen pri fade frizurah in prehodih.', 2);
+    (DEFAULT, 'Izkušen pri fade frizurah in prehodih.', 2),
+    (DEFAULT,'Specialist za fade striženje.',7);
 
 INSERT INTO storitev VALUES
     (DEFAULT, 'Moško striženje', 'Klasično striženje s škarjami ali strojčkom.', 18.00, 30),
@@ -96,12 +98,24 @@ INSERT INTO rezervacija VALUES
     (DEFAULT, '2026-12-03', '10:30', '11:00', 5, 1, 5);
 
 INSERT INTO delovni_cas VALUES
-    (DEFAULT, 1, '08:00', '16:00', 1),
-    (DEFAULT, 1, '09:00', '17:00', 2),
+    (DEFAULT, 1, '08:00', '16:00', 1), --Rok--
+    (DEFAULT, 2, '08:00', '16:00', 1),
     (DEFAULT, 3, '08:00', '16:00', 1),
-    (DEFAULT, 3, '10:00', '18:00', 2),
+    (DEFAULT, 4, '08:00', '16:00', 1),
     (DEFAULT, 5, '08:00', '16:00', 1),
-    (DEFAULT, 5, '08:00', '13:00', 2);
+
+    (DEFAULT, 1, '09:00', '17:00', 2), --Andraž--
+    (DEFAULT, 2, '09:00', '17:00', 2),
+    (DEFAULT, 3, '10:00', '18:00', 2),
+    (DEFAULT, 4, '09:00', '17:00', 2),
+    (DEFAULT, 5, '08:00', '13:00', 2),
+
+    (DEFAULT,1, '09:00', '17:00', 3), --Marko--
+    (DEFAULT,2, '09:00', '17:00', 3),
+    (DEFAULT,3, '09:00', '17:00', 3),
+    (DEFAULT,4, '09:00', '17:00', 3),
+    (DEFAULT,5, '09:00', '17:00', 3),
+    (DEFAULT,6, '09:00', '17:00', 3);
 
 INSERT INTO komentar VALUES
     (DEFAULT,5, 'Zelo natančno striženje in prijazen pristop.', '2026-10-10', 1, 3, NULL),
