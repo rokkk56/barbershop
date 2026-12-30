@@ -361,3 +361,36 @@ main {
   cursor: pointer;
   font-weight: bold;
 }
+
+/* MOJ PROFIL */
+.profil {
+  max-width: 1000px;
+  color: #222;
+}
+
+.profil-podatki,
+.profil .rezervacija-kartica {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.profil-podatki h2 {
+  color: #a47743;
+}
+
+.profil-podatki p {
+  margin-bottom: 8px;
+}
+
+.profil .rezervacija-kartica {
+  text-align: left;
+}
+
+.profil .rezervacija-kartica h3 {
+  color: #a47743;
+}
+
+.profil .rezervacija-kartica p {
+  color: #555;
+}

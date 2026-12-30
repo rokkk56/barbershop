@@ -21,3 +21,5 @@ Rešitev sem prilagodil svoji podatkovni strukturi in preveril, da se rezerviran
 Pri prikazu ocen v mnenjih sem si pomagal z AI. Pomagal mi je pri pripravi prikaza ocene z zvezdicami glede na število dodeljenih točk od 1 do 5.
 
 Prikaz sem vključil v React komponento za mnenja in preveril, da se število prikazanih zvezdic ujema z oceno posameznega komentarja.
+
+### 5.Usklajen CSS izgled

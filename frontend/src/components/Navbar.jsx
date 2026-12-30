@@ -78,17 +78,22 @@ function Navbar() {
             {preverjeno && (
               <li className="nav-item">
                 {uporabnik ? (
-                  <button className="nav-link btn" onClick={odjava}>
-                    Odjava
-                  </button>
-                ) : (
-                  <NavLink className="nav-link" to="/prijava">
-                    Prijava
-                  </NavLink>
-                )}
+                  <>
+                    <NavLink className="nav-link" to="/profil">
+                      Moj profil
+                    </NavLink>
+
+                    <button className="nav-link btn" onClick={odjava}>
+                      Odjava
+                    </button>
+                  </>
+                  ) : (
+                    <NavLink className="nav-link" to="/prijava">
+                      Prijava
+                    </NavLink>
+                  )}
               </li>
             )}
-
           </ul>
         </div>
       </div>

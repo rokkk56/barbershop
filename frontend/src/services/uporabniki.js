@@ -67,3 +67,20 @@ export async function odjaviUporabnika() {
 
   return rezultat;
 }
+
+/* Pridobivanje podatkov uporabniškega profila */
+export async function pridobiProfil() {
+  const odgovor = await fetch(`${API_URL}/profil.php`, {
+    credentials: "include",
+  });
+
+  const rezultat = await odgovor.json();
+
+  if (!odgovor.ok) {
+    throw new Error(
+      rezultat.napaka || "Napaka pri pridobivanju profila."
+    );
+  }
+
+  return rezultat;
+}

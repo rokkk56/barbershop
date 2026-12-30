@@ -33,7 +33,7 @@ try {
         exit;
     }
 
-    $dan = $datumObjekt->format('w');
+    $dan = $datumObjekt->format('N');
 
     // Pridobimo delovni čas barberja.
     $poizvedba = $pdo->prepare("

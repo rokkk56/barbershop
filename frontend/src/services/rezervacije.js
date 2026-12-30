@@ -61,3 +61,70 @@ export async function dodajRezervacijo(podatki) {
 
   return rezultat;
 }
+
+export async function pridobiMojeRezervacije() {
+  const odgovor = await fetch(
+    `${API_URL}/moje-rezervacije.php`,
+    {
+      credentials: "include",
+    }
+  );
+
+  const rezultat = await odgovor.json();
+
+  if (!odgovor.ok) {
+    throw new Error(
+      rezultat.napaka || "Napaka pri pridobivanju rezervacij."
+    );
+  }
+
+  return rezultat;
+}
+
+export async function prekliciRezervacijo(id_rezervacija) {
+  const odgovor = await fetch(
+    `${API_URL}/preklic-rezervacije.php`,
+    {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ id_rezervacija }),
+    }
+  );
+
+  const rezultat = await odgovor.json();
+
+  if (!odgovor.ok) {
+    throw new Error(
+      rezultat.napaka || "Rezervacije ni bilo mogoče preklicati."
+    );
+  }
+
+  return rezultat;
+}
+
+export async function urediRezervacijo(podatki) {
+  const odgovor = await fetch(
+    `${API_URL}/uredi-rezervacijo.php`,
+    {
+      method: "POST",
+      credentials: "include",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(podatki),
+    }
+  );
+
+  const rezultat = await odgovor.json();
+
+  if (!odgovor.ok) {
+    throw new Error(
+      rezultat.napaka || "Rezervacije ni bilo mogoče urediti."
+    );
+  }
+
+  return rezultat;
+}

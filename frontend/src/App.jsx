@@ -10,6 +10,7 @@ import Rezervacija from "./pages/Rezervacija";
 import Mnenja from "./pages/Mnenja";
 import Registracija from "./pages/Registracija";
 import Prijava from "./pages/Prijava";
+import Profil from "./pages/Profil";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
         <Route path="/mnenja" element={<Mnenja />} />
         <Route path="/registracija" element={<Registracija />} />
         <Route path="/prijava" element={<Prijava />} />
+        <Route path="/profil" element={<Profil />} />
       </Routes>
     </BrowserRouter>
   );

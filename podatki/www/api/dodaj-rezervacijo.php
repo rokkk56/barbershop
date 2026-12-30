@@ -86,7 +86,7 @@ try {
 
     $urnik->execute([
         "id_barber" => $id_barber,
-        "dan" => (int)$datumObjekt->format('w')
+        "dan" => (int)$datumObjekt->format('N')
     ]);
 
     $delovniCas = $urnik->fetch(PDO::FETCH_ASSOC);
