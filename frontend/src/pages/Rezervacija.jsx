@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
-import { pridobiRezervacije, pridobiMoznostiRezervacije, pridobiProsteTermine, dodajRezervacijo, } from "../services/rezervacije";
+
+import {
+  pridobiMoznostiRezervacije,
+  pridobiProsteTermine,
+  dodajRezervacijo,
+} from "../services/rezervacije";
 
 function Rezervacija() {
-  const [rezervacije, setRezervacije] = useState([]);
   const [moznosti, setMoznosti] = useState({
     brivci: [],
     storitve: [],
@@ -23,10 +27,7 @@ function Rezervacija() {
     async function naloziPodatke() {
       try {
         const podatki = await pridobiMoznostiRezervacije();
-        const seznam = await pridobiRezervacije();
-
         setMoznosti(podatki);
-        setRezervacije(seznam);
       } catch {
         setNapaka("Napaka pri nalaganju podatkov.");
       }
@@ -86,7 +87,6 @@ function Rezervacija() {
       );
 
       setTermini(prosti);
-      setRezervacije(await pridobiRezervacije());
     } catch (error) {
       setNapaka(error.message);
     }
@@ -159,23 +159,6 @@ function Rezervacija() {
 
         <button type="submit">Potrdi rezervacijo</button>
       </form>
-
-      <h2>Obstoječe rezervacije</h2>
-
-      <div className="seznam-rezervacij">
-        {rezervacije.map((r) => (
-          <article className="rezervacija-kartica" key={r.id_rezervacija}>
-            <h3>{r.ime} {r.priimek}</h3>
-             <p>Barber: {r.ime_barber} {r.priimek_barber}</p>
-            <p>{r.storitev}</p>
-            <p>{r.datum}</p>
-            <p>
-              {String(r.zacetek).slice(0, 5)} -{" "}
-              {String(r.konec).slice(0, 5)}
-            </p>
-          </article>
-        ))}
-      </div>
     </main>
   );
 }

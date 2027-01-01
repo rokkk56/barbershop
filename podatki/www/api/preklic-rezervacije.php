@@ -11,15 +11,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-session_start();
+require_once 'auth.php';
 
-if (!isset($_SESSION['id_uporabnik'])) {
-    http_response_code(401);
-    echo json_encode([
-        "napaka" => "Za preklic se moraš prijaviti."
-    ]);
-    exit;
-}
+zahtevajVlogo(['stranka', 'administrator']);
 
 require_once '/var/www/config/database.php';
 

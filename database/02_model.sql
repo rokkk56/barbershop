@@ -141,3 +141,7 @@ FROM rezervacija;
 
 SELECT *
 FROM komentar;
+
+UPDATE uporabnik
+SET geslo = '$2y$12$m/CH2MjCzdwZN2AXmpnJQ.d.AzPYdIxMN6Rlx8grEq28.zNsapNdC'
+WHERE email = 'anze.turk@gmail.com';

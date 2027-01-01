@@ -11,6 +11,8 @@ import Mnenja from "./pages/Mnenja";
 import Registracija from "./pages/Registracija";
 import Prijava from "./pages/Prijava";
 import Profil from "./pages/Profil";
+import NadzornaPlosca from "./pages/NadzornaPlosca";
+import ZascitenaPot from "./components/ZascitenaPot";
 
 function App() {
   return (
@@ -26,6 +28,14 @@ function App() {
         <Route path="/registracija" element={<Registracija />} />
         <Route path="/prijava" element={<Prijava />} />
         <Route path="/profil" element={<Profil />} />
+        <Route
+          path="/nadzorna-plosca"
+          element={
+            <ZascitenaPot dovoljeneVloge={["barber", "administrator"]}>
+              <NadzornaPlosca />
+            </ZascitenaPot>
+          }
+        />
       </Routes>
     </BrowserRouter>
   );

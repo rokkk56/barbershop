@@ -1,7 +1,9 @@
 const API_URL = "http://localhost:8001/api";
 
 export async function pridobiRezervacije() {
-  const odgovor = await fetch(`${API_URL}/rezervacije.php`);
+  const odgovor = await fetch(`${API_URL}/rezervacije.php`, {
+    credentials: "include",
+  });
 
   if (!odgovor.ok) {
     throw new Error("Napaka pri pridobivanju rezervacij.");
@@ -123,6 +125,25 @@ export async function urediRezervacijo(podatki) {
   if (!odgovor.ok) {
     throw new Error(
       rezultat.napaka || "Rezervacije ni bilo mogoče urediti."
+    );
+  }
+
+  return rezultat;
+}
+
+export async function pridobiRezervacijeNadzornePlosce() {
+  const odgovor = await fetch(
+    `${API_URL}/nadzorna-plosca.php`,
+    {
+      credentials: "include",
+    }
+  );
+
+  const rezultat = await odgovor.json();
+
+  if (!odgovor.ok) {
+    throw new Error(
+      rezultat.napaka || "Napaka pri pridobivanju rezervacij."
     );
   }
 

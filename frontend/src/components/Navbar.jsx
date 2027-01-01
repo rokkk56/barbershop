@@ -25,7 +25,6 @@ function Navbar() {
   return (
     <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
       <div className="container">
-
         <NavLink className="navbar-brand" to="/">
           BARBERSHOP
         </NavLink>
@@ -46,53 +45,62 @@ function Navbar() {
           <ul className="navbar-nav ms-auto">
 
             <li className="nav-item">
-              <NavLink className="nav-link" to="/">
-                Domov
-              </NavLink>
+              <NavLink className="nav-link" to="/">Domov</NavLink>
             </li>
 
             <li className="nav-item">
-              <NavLink className="nav-link" to="/storitve">
-                Storitve
-              </NavLink>
+              <NavLink className="nav-link" to="/storitve">Storitve</NavLink>
             </li>
 
             <li className="nav-item">
-              <NavLink className="nav-link" to="/ekipa">
-                Naša ekipa
-              </NavLink>
+              <NavLink className="nav-link" to="/ekipa">Naša ekipa</NavLink>
             </li>
 
             <li className="nav-item">
-              <NavLink className="nav-link" to="/rezervacija">
-                Rezervacija
-              </NavLink>
-            </li>
-
-            <li className="nav-item">
-              <NavLink className="nav-link" to="/mnenja">
-                Mnenja
-              </NavLink>
+              <NavLink className="nav-link" to="/mnenja">Mnenja</NavLink>
             </li>
 
             {preverjeno && (
-              <li className="nav-item">
+              <>
+                {(!uporabnik || uporabnik.vloga === "stranka" ||
+                  uporabnik.vloga === "administrator") && (
+                  <li className="nav-item">
+                    <NavLink className="nav-link" to="/rezervacija">
+                      Rezervacija
+                    </NavLink>
+                  </li>
+                )}
+
                 {uporabnik ? (
                   <>
-                    <NavLink className="nav-link" to="/profil">
-                      Moj profil
-                    </NavLink>
+                    {(uporabnik.vloga === "barber" ||
+                      uporabnik.vloga === "administrator") && (
+                      <li className="nav-item">
+                        <NavLink className="nav-link" to="/nadzorna-plosca">
+                          Nadzorna plošča
+                        </NavLink>
+                      </li>
+                    )}
+                    <li className="nav-item">
+                      <NavLink className="nav-link" to="/profil">
+                        Moj profil
+                      </NavLink>
+                    </li>
 
-                    <button className="nav-link btn" onClick={odjava}>
-                      Odjava
-                    </button>
+                    <li className="nav-item">
+                      <button className="nav-link btn" onClick={odjava}>
+                        Odjava
+                      </button>
+                    </li>
                   </>
-                  ) : (
+                ) : (
+                  <li className="nav-item">
                     <NavLink className="nav-link" to="/prijava">
                       Prijava
                     </NavLink>
-                  )}
-              </li>
+                  </li>
+                )}
+              </>
             )}
           </ul>
         </div>

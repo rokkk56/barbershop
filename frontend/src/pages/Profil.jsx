@@ -21,13 +21,14 @@ function Profil() {
   useEffect(() => {
     async function naloziPodatke() {
       try {
-        const [podatki, mojeRezervacije] = await Promise.all([
-          pridobiProfil(),
-          pridobiMojeRezervacije(),
-        ]);
+        const podatki = await pridobiProfil();
 
         setUporabnik(podatki);
-        setRezervacije(mojeRezervacije);
+
+        if (podatki.vloga === "stranka") {
+          const mojeRezervacije = await pridobiMojeRezervacije();
+          setRezervacije(mojeRezervacije);
+        }
       } catch (error) {
         setNapaka(error.message);
       }
@@ -133,101 +134,103 @@ function Profil() {
         <p>Telefon: {uporabnik.telefon || "Ni vnesen"}</p>
       </section>
 
-      <section className="profil-rezervacije">
-        <h2 className="text-center mb-4">Moje prihajajoče rezervacije</h2>
+      {uporabnik.vloga === "stranka" && (
+        <section className="profil-rezervacije">
+          <h2 className="text-center mb-4">Moje prihajajoče rezervacije</h2>
 
-        {napaka && <p className="sporocilo-napaka">{napaka}</p>}
-        {sporocilo && <p className="sporocilo-uspeh">{sporocilo}</p>}
+          {napaka && <p className="sporocilo-napaka">{napaka}</p>}
+          {sporocilo && <p className="sporocilo-uspeh">{sporocilo}</p>}
 
-        {prihajajoce.length === 0 ? (
-          <p className="text-center">Nimaš prihajajočih rezervacij.</p>
-        ) : (
-          <div className="row g-4">
-            {prihajajoce.map((r) => (
-              <div className="col-12 col-md-6 col-lg-4" key={r.id_rezervacija}>
-                <article className="rezervacija-kartica card h-100 p-4">
-                  <h3>{r.storitev}</h3>
+          {prihajajoce.length === 0 ? (
+            <p className="text-center">Nimaš prihajajočih rezervacij.</p>
+          ) : (
+            <div className="row g-4">
+              {prihajajoce.map((r) => (
+                <div className="col-12 col-md-6 col-lg-4" key={r.id_rezervacija}>
+                  <article className="rezervacija-kartica card h-100 p-4">
+                    <h3>{r.storitev}</h3>
 
-                  <p>Barber: {r.ime_barber} {r.priimek_barber}</p>
-                  <p>Datum: {String(r.datum).slice(0, 10)}</p>
-                  <p>
-                    Ura: {String(r.zacetek).slice(0, 5)} -{" "}
-                    {String(r.konec).slice(0, 5)}
-                  </p>
-                  <p>Cena: {r.cena} €</p>
+                    <p>Barber: {r.ime_barber} {r.priimek_barber}</p>
+                    <p>Datum: {String(r.datum).slice(0, 10)}</p>
+                    <p>
+                      Ura: {String(r.zacetek).slice(0, 5)} -{" "}
+                      {String(r.konec).slice(0, 5)}
+                    </p>
+                    <p>Cena: {r.cena} €</p>
 
-                  {urejanjeId === r.id_rezervacija ? (
-                    <div className="urejanje-rezervacije">
-                      <label className="form-label">Nov datum</label>
+                    {urejanjeId === r.id_rezervacija ? (
+                      <div className="urejanje-rezervacije">
+                        <label className="form-label">Nov datum</label>
 
-                      <input
-                        className="form-control mb-3"
-                        type="date"
-                        value={datumUrejanja}
-                        min={danes}
-                        onChange={(e) => spremeniDatum(e.target.value)}
-                      />
+                        <input
+                          className="form-control mb-3"
+                          type="date"
+                          value={datumUrejanja}
+                          min={danes}
+                          onChange={(e) => spremeniDatum(e.target.value)}
+                        />
 
-                      <label className="form-label">Nova ura</label>
+                        <label className="form-label">Nova ura</label>
 
-                      <select
-                        className="form-select mb-3"
-                        value={uraUrejanja}
-                        onChange={(e) => setUraUrejanja(e.target.value)}
-                        disabled={!datumUrejanja || terminiUrejanja.length === 0}
-                      >
-                        <option value="">Izberi uro</option>
-                        {terminiUrejanja.map((ura) => (
-                          <option key={ura} value={ura}>{ura}</option>
-                        ))}
-                      </select>
+                        <select
+                          className="form-select mb-3"
+                          value={uraUrejanja}
+                          onChange={(e) => setUraUrejanja(e.target.value)}
+                          disabled={!datumUrejanja || terminiUrejanja.length === 0}
+                        >
+                          <option value="">Izberi uro</option>
+                          {terminiUrejanja.map((ura) => (
+                            <option key={ura} value={ura}>{ura}</option>
+                          ))}
+                        </select>
 
-                      {datumUrejanja && terminiUrejanja.length === 0 && (
-                        <p>Za izbrani datum ni prostih terminov.</p>
-                      )}
+                        {datumUrejanja && terminiUrejanja.length === 0 && (
+                          <p>Za izbrani datum ni prostih terminov.</p>
+                        )}
 
-                      <button
-                        type="button"
-                        className="btn btn-warning w-100 mb-2"
-                        onClick={shraniSpremembe}
-                        disabled={!uraUrejanja}
-                      >
-                        Shrani spremembe
-                      </button>
+                        <button
+                          type="button"
+                          className="btn btn-warning w-100 mb-2"
+                          onClick={shraniSpremembe}
+                          disabled={!uraUrejanja}
+                        >
+                          Shrani spremembe
+                        </button>
 
-                      <button
-                        type="button"
-                        className="btn btn-secondary w-100"
-                        onClick={() => setUrejanjeId(null)}
-                      >
-                        Prekliči urejanje
-                      </button>
-                    </div>
-                  ) : (
-                    <div className="d-flex flex-wrap gap-2 mt-auto">
-                      <button
-                        type="button"
-                        className="btn btn-warning flex-fill"
-                        onClick={() => zacniUrejanje(r)}
-                      >
-                        Uredi
-                      </button>
+                        <button
+                          type="button"
+                          className="btn btn-secondary w-100"
+                          onClick={() => setUrejanjeId(null)}
+                        >
+                          Prekliči urejanje
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="d-flex flex-wrap gap-2 mt-auto">
+                        <button
+                          type="button"
+                          className="btn btn-warning flex-fill"
+                          onClick={() => zacniUrejanje(r)}
+                        >
+                          Uredi
+                        </button>
 
-                      <button
-                        type="button"
-                        className="btn btn-outline-danger flex-fill"
-                        onClick={() => preklic(r.id_rezervacija)}
-                      >
-                        Prekliči
-                      </button>
-                    </div>
-                  )}
-                </article>
-              </div>
-            ))}
-          </div>
-        )}
-      </section>
+                        <button
+                          type="button"
+                          className="btn btn-outline-danger flex-fill"
+                          onClick={() => preklic(r.id_rezervacija)}
+                        >
+                          Prekliči
+                        </button>
+                      </div>
+                    )}
+                  </article>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
     </main>
   );
 }
